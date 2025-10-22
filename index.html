@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0" />
+    <title>720云+扣子智能体</title>
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .vr-container {
+            margin-bottom: 20px;
+        }
+        /* 按钮样式 */
+        .custom-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #4285f4;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .custom-btn:hover {
+            background-color: #3367d6;
+        }
+        /* 弹窗遮罩层 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none; /* 默认隐藏 */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        /* 弹窗容器 */
+        .modal-window {
+            width: 80%;
+            max-width: 900px;
+            height: 70%;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        /* 弹窗标题栏 */
+        .modal-header {
+            padding: 12px 20px;
+            background: #f5f5f5;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-title {
+            margin: 0;
+            font-size: 18px;
+            color: #333;
+        }
+        /* 关闭按钮 */
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.2s;
+        }
+        .close-btn:hover {
+            color: #ff0000;
+        }
+        /* 弹窗内容区域（iframe容器） */
+        .modal-content {
+            width: 100%;
+            height: calc(100% - 50px); /* 减去标题栏高度 */
+        }
+        .modal-content iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            iframe {
+                width: 100% !important;
+                height: 400px !important;
+            }
+            .custom-btn {
+                width: 100%;
+                text-align: center;
+            }
+            .modal-window {
+                width: 95%;
+                height: 60%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 720云VR内容嵌入 -->
+        <div class="vr-container">
+            <iframe 
+                src="https://www.720yun.com/vr/458jtskuvv5" 
+                frameborder="no" 
+                width="100%" 
+                height="500"
+                title="720云VR内容"
+            ></iframe>
+        </div>
+        
+        <!-- 触发弹窗的按钮 -->
+        <button class="custom-btn" onclick="openModal()">
+            点击在本页面打开小窗口显示内容
+        </button>
+        
+        <!-- 扣子智能体嵌入 -->
+        <div class="coze-container">
+            <script src="https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.10/libs/cn/index.js"></script>
+            <script>
+                new CozeWebSDK.WebChatClient({
+                    config: {
+                        bot_id: '7562748124088188970',
+                    },
+                    componentProps: {
+                        title: 'Coze智能体',
+                    },
+                    auth: {
+                        type: 'token',
+                        token: 'pat_NP89c3sLmrGeTQjYeYFydJwO8afpouMLoIy05HUnjupMIc6R8BboBJLb1c4CSPcy',
+                        onRefreshToken: function () {
+                            return 'pat_NP89c3sLmrGeTQjYeYFydJwO8afpouMLoIy05HUnjupMIc6R8BboBJLb1c4CSPcy'
+                        }
+                    }
+                });
+            </script>
+        </div>
+    </div>
+
+    <!-- 弹窗组件（默认隐藏） -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-window">
+            <div class="modal-header">
+                <h3 class="modal-title">指定网址内容</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-content">
+                <!-- 嵌入目标网址的iframe -->
+                <iframe src="https://lcc-viewer.xgrids.cloud/pub/5c9a3ee4-57e9-4daf-8734-da035f693de2" title="指定网址内容"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 获取弹窗元素
+        const modalOverlay = document.getElementById('modalOverlay');
+        
+        // 打开弹窗函数
+        function openModal() {
+            modalOverlay.style.display = 'flex';
+        }
+        
+        // 关闭弹窗函数
+        function closeModal() {
+            modalOverlay.style.display = 'none';
+        }
+        
+        // 点击遮罩层空白处也可关闭弹窗
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === modalOverlay) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
